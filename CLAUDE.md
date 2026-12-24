@@ -22,4 +22,5 @@ are thin clients of `/v1`.
   and avoid the listed alternatives.
 - The API contract is generated: after changing any route or response model in `backend/app/api`,
   run `npm run gen:client` and commit `packages/shared/openapi.json` and `api-types.d.ts` together.
+- Merging to `main` deploys the API (Render) and the site (Cloudflare Pages), so ask the owner before merging.
 - Use the `verify` skill before reporting work done.

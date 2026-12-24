@@ -21,8 +21,16 @@ backend() {
 unchanged() {
   local file=$1 before
   shift
-  before=$(cat "$file")
-  "$@" && [ "$before" = "$(cat "$file")" ]
+  before=$(mktemp)
+  cp "$file" "$before"
+  if "$@" && cmp -s "$before" "$file"; then
+    rm "$before"
+    return 0
+  fi
+  cat "$before" >"$file"
+  rm "$before"
+  echo "$file is out of date: run npm run gen:client and commit it"
+  return 1
 }
 
 step "backend lint" backend ruff check .
