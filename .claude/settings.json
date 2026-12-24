@@ -76,6 +76,9 @@
       "Bash(gh workflow run*)",
       "Bash(gh api *dispatches*)",
       "Bash(EM_DATABASE_URL=*)",
+      "Bash(export EM_DATABASE_URL*)",
+      "Bash(sh -c *EM_DATABASE_URL*)",
+      "Bash(bash -*c *EM_DATABASE_URL*)",
       "Bash(psql *)",
       "Bash(wrangler pages deploy*)",
       "Bash(npx *wrangler* deploy*)"
