@@ -8,6 +8,8 @@ are thin clients of `/v1`.
 
 ## Commands
 
+- `bash scripts/check.sh` before a PR. CI runs the same script.
+  Database tests skip without PostgreSQL on port 5432, so read the skipped count.
 - Backend (from `backend/`): `uv sync`, `uv run python -m app.db.migrate` (needs `docker compose up -d db`),
   `uv run uvicorn app.main:app --reload`, `uv run pytest`, `uv run ruff check .`,
   `uv run ruff format .`, `uv run mypy app`
@@ -20,4 +22,5 @@ are thin clients of `/v1`.
   and avoid the listed alternatives.
 - The API contract is generated: after changing any route or response model in `backend/app/api`,
   run `npm run gen:client` and commit `packages/shared/openapi.json` and `api-types.d.ts` together.
-- Run `/verify` before reporting work done.
+- Merging to `main` deploys the API (Render) and the site (Cloudflare Pages), so ask the owner before merging.
+- Use the `verify` skill before reporting work done.
